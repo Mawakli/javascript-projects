@@ -1,0 +1,871 @@
+/*
+ * Use this CSS to learn some intersting techniques,
+ * in case you're wondering how I built the UI.
+ * Have fun! 😁
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+}
+
+html {
+  font-size: 62.5%;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #444;
+  background-color: #f3f3f3;
+  height: 100vh;
+  padding: 2rem;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+}
+
+.welcome {
+  font-size: 1.9rem;
+  font-weight: 500;
+}
+
+.logo {
+  height: 5.25rem;
+}
+
+.login {
+  display: flex;
+}
+
+.login__input {
+  border: none;
+  padding: 0.5rem 2rem;
+  font-size: 1.6rem;
+  font-family: inherit;
+  text-align: center;
+  width: 12rem;
+  border-radius: 10rem;
+  margin-right: 1rem;
+  color: inherit;
+  border: 1px solid #fff;
+  transition: all 0.3s;
+}
+
+.login__input:focus {
+  outline: none;
+  border: 1px solid #ccc;
+}
+
+.login__input::placeholder {
+  color: #bbb;
+}
+
+.login__btn {
+  border: none;
+  background: none;
+  font-size: 2.2rem;
+  color: inherit;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.login__btn:hover,
+.login__btn:focus,
+.btn--sort:hover,
+.btn--sort:focus {
+  outline: none;
+  color: #777;
+}
+
+/* MAIN */
+.app {
+  position: relative;
+  max-width: 100rem;
+  margin: 4rem auto;
+  display: grid;
+  grid-template-columns: 4fr 3fr;
+  grid-template-rows: auto repeat(3, 15rem) auto;
+  gap: 2rem;
+
+  /* NOTE This creates the fade in/out anumation */
+  opacity: 0;
+  transition: all 1s;
+}
+
+.balance {
+  grid-column: 1 / span 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.balance__label {
+  font-size: 2.2rem;
+  font-weight: 500;
+  margin-bottom: -0.2rem;
+}
+
+.balance__date {
+  font-size: 1.4rem;
+  color: #888;
+}
+
+.balance__value {
+  font-size: 4.5rem;
+  font-weight: 400;
+}
+
+/* MOVEMENTS */
+.movements {
+  grid-row: 2 / span 3;
+  background-color: #fff;
+  border-radius: 1rem;
+  overflow: scroll;
+}
+
+.movements__row {
+  padding: 2.25rem 4rem;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+.movements__type {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: #fff;
+  padding: 0.1rem 1rem;
+  border-radius: 10rem;
+  margin-right: 2rem;
+}
+
+.movements__date {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: #666;
+}
+
+.movements__type--deposit {
+  background-image: linear-gradient(to top left, #39b385, #9be15d);
+}
+
+.movements__type--withdrawal {
+  background-image: linear-gradient(to top left, #e52a5a, #ff585f);
+}
+
+.movements__value {
+  font-size: 1.7rem;
+  margin-left: auto;
+}
+
+/* SUMMARY */
+.summary {
+  grid-row: 5 / 6;
+  display: flex;
+  align-items: baseline;
+  padding: 0 0.3rem;
+  margin-top: 1rem;
+}
+
+.summary__label {
+  font-size: 1.2rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-right: 0.8rem;
+}
+
+.summary__value {
+  font-size: 2.2rem;
+  margin-right: 2.5rem;
+}
+
+.summary__value--in,
+.summary__value--interest {
+  color: #66c873;
+}
+
+.summary__value--out {
+  color: #f5465d;
+}
+
+.btn--sort {
+  margin-left: auto;
+  border: none;
+  background: none;
+  font-size: 1.3rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* OPERATIONS */
+.operation {
+  border-radius: 1rem;
+  padding: 3rem 4rem;
+  color: #333;
+}
+
+.operation--transfer {
+  background-image: linear-gradient(to top left, #ffb003, #ffcb03);
+}
+
+.operation--loan {
+  background-image: linear-gradient(to top left, #39b385, #9be15d);
+}
+
+.operation--close {
+  background-image: linear-gradient(to top left, #e52a5a, #ff585f);
+}
+
+h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 2.5fr 2.5fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 0.4rem 1rem;
+}
+
+/* Exceptions for interst */
+.form.form--loan {
+  grid-template-columns: 2.5fr 1fr 2.5fr;
+}
+.form__label--loan {
+  grid-row: 2;
+}
+/* End exceptions */
+
+.form__input {
+  width: 100%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.4);
+  font-family: inherit;
+  font-size: 1.5rem;
+  text-align: center;
+  color: #333;
+  padding: 0.3rem 1rem;
+  border-radius: 0.7rem;
+  transition: all 0.3s;
+}
+
+.form__input:focus {
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.form__label {
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.form__btn {
+  border: none;
+  border-radius: 0.7rem;
+  font-size: 1.8rem;
+  background-color: #fff;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.form__btn:focus {
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+.logout-timer {
+  padding: 0 0.3rem;
+  margin-top: 1.9rem;
+  text-align: right;
+  font-size: 1.25rem;
+}
+
+.timer {
+  font-weight: 600;
+}
+/* ---------- Registration: nav button ---------- */
+.nav__left {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.btn--open-register {
+  padding: 0.6rem 1.4rem;
+  border: 1px solid #39b385;
+  border-radius: 10rem;
+  background: transparent;
+  font-family: inherit;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #39b385;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn--open-register:hover {
+  background: #39b385;
+  color: #fff;
+}
+
+/* ---------- Registration: modal ---------- */
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 42rem;
+  max-width: 92vw;
+  padding: 4rem 4rem 3.5rem;
+  background: #fff;
+  border-radius: 1.2rem;
+  box-shadow: 0 3rem 6rem rgba(0, 0, 0, 0.3);
+  z-index: 100;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+  z-index: 90;
+}
+
+.modal.hidden,
+.overlay.hidden {
+  display: none;
+}
+
+.modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1.6rem;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 3.2rem;
+  color: #666;
+  cursor: pointer;
+}
+
+.modal__title {
+  margin-bottom: 2.4rem;
+  font-size: 2.2rem;
+  font-weight: 600;
+}
+
+.modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.modal__label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #444;
+}
+
+.modal__input {
+  padding: 1rem 1.4rem;
+  border: 1px solid #ddd;
+  border-radius: 0.8rem;
+  background: #fff;
+  font-family: inherit;
+  font-size: 1.6rem;
+  color: #444;
+}
+
+.modal__input:focus {
+  outline: none;
+  border-color: #39b385;
+}
+
+.modal__hint {
+  font-size: 1.2rem;
+  color: #888;
+}
+
+.modal__btn {
+  margin-top: 0.4rem;
+  padding: 1.2rem;
+  border: none;
+  border-radius: 0.8rem;
+  background: linear-gradient(to top left, #39b385, #9be15d);
+  font-family: inherit;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.modal__btn:hover {
+  filter: brightness(1.08);
+}
+
+/* ---------- Logout button (next to the timer) ---------- */
+.btn--logout {
+  margin-left: 1rem;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  color: #444;
+  text-decoration: underline;
+  cursor: pointer;
+}
+/* ---------- Summary actions: FILTER + SORT side by side ---------- */
+.summary__actions {
+  position: relative; /* anchor for the popover panel */
+  display: flex;
+  align-items: baseline;
+  gap: 1.6rem;
+  margin-left: auto;
+}
+
+/* The wrapper now handles the push to the right */
+.summary__actions .btn--sort {
+  margin-left: 0;
+}
+
+.btn--filter {
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: inherit;
+  cursor: pointer;
+}
+
+.btn--filter-active {
+  color: #39b385;
+}
+
+.btn--filter-active::after {
+  content: ' •';
+}
+
+/* ---------- Filter popover ---------- */
+.filter-panel {
+  position: absolute;
+  bottom: calc(100% + 1rem);
+  right: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  width: 31rem;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 1.2rem;
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.18);
+  font-size: 1.2rem;
+  color: #666;
+}
+
+.filter-panel.hidden {
+  display: none;
+}
+
+.filter-panel__title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #444;
+}
+
+.filter-panel__dates {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.filter-panel__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filters__types {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.filters__btn {
+  padding: 0.5rem 1.1rem;
+  border: 1px solid #ddd;
+  border-radius: 10rem;
+  background: #fff;
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filters__btn:hover {
+  border-color: #39b385;
+}
+
+.filters__btn--active {
+  background: #39b385;
+  border-color: #39b385;
+  color: #fff;
+}
+
+.filters__date {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.filters__input {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 0.6rem;
+  background: #fff;
+  font-family: inherit;
+  font-size: 1.2rem;
+  color: #444;
+}
+
+.filters__input:focus {
+  outline: none;
+  border-color: #39b385;
+}
+
+.filters__clear {
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #444;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.filters__count {
+  font-weight: 500;
+}
+
+/* Shown inside the movements box when no row matches */
+.movements__empty {
+  padding: 4rem;
+  text-align: center;
+  font-size: 1.4rem;
+  color: #888;
+}
+/* ---------- CHART button (matches FILTER / SORT) ---------- */
+.btn--chart {
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ---------- Chart modal ---------- */
+/* Loaded after registration.css so this wider width wins */
+.modal--wide {
+  width: 64rem;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.chart-modal__caption {
+  margin: -1.6rem 0 1.8rem;
+  font-size: 1.3rem;
+  color: #888;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #666;
+}
+
+.chart-legend__item::before {
+  content: '';
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.6rem;
+  border-radius: 0.3rem;
+}
+
+.chart-legend__item--in::before {
+  background: #39b385;
+}
+
+.chart-legend__item--out::before {
+  background: #f5465d;
+}
+
+/* ---------- The SVG itself ---------- */
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart__grid {
+  stroke: #eee;
+  stroke-width: 1;
+}
+
+.chart__label {
+  fill: #888;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.chart__bar--in {
+  fill: #39b385;
+}
+
+.chart__bar--out {
+  fill: #f5465d;
+}
+
+.chart__bar:hover {
+  opacity: 0.8;
+}
+
+/* ---------- Stats under the chart ---------- */
+.chart-stats {
+  display: flex;
+  gap: 4rem;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid #eee;
+}
+
+.chart-stats__label {
+  font-size: 1.2rem;
+  color: #888;
+}
+
+.chart-stats__value {
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: #444;
+}
+
+/* =========================================================
+   Dark mode - load this stylesheet LAST.
+   Everything dark is scoped under html[data-theme='dark'],
+   so the light theme (style.css) is never touched.
+   ========================================================= */
+
+/* Makes native controls (scrollbars, date pickers, selects) match the theme */
+html {
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* The whole palette - tweak the look from here */
+  --bg: #121316;
+  --surface: #1c1e23;
+  --border: #2c2f36;
+  --text: #e6e6e6;
+  --muted: #9aa0a6;
+}
+
+/* Smooth switch between themes */
+body,
+.movements,
+.login__input,
+.modal,
+.filter-panel,
+.theme-toggle {
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+/* ---------- Theme toggle button ---------- */
+.theme-toggle {
+  position: fixed;
+  right: 1.6rem;
+  bottom: 1.6rem;
+  z-index: 50;
+  width: 4.4rem;
+  height: 4.4rem;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  background: #fff;
+  color: #444;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.12);
+}
+
+.theme-toggle:hover {
+  transform: scale(1.08);
+}
+
+html[data-theme='dark'] .theme-toggle {
+  background: var(--surface);
+  border-color: var(--border);
+  color: #ffcb03;
+  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Page + main app ---------- */
+html[data-theme='dark'] body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* The logo is dark line art, so flip it to light on a dark background */
+html[data-theme='dark'] .logo {
+  filter: invert(1);
+}
+
+html[data-theme='dark'] .login__input {
+  background-color: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html[data-theme='dark'] .login__input:focus {
+  border-color: var(--muted);
+}
+
+html[data-theme='dark'] .login__input::placeholder {
+  color: var(--muted);
+}
+
+html[data-theme='dark'] .balance__date,
+html[data-theme='dark'] .movements__date {
+  color: var(--muted);
+}
+
+html[data-theme='dark'] .movements {
+  background-color: var(--surface);
+}
+
+html[data-theme='dark'] .movements__row {
+  border-bottom-color: var(--border);
+}
+
+html[data-theme='dark'] .movements__empty {
+  color: var(--muted);
+}
+
+html[data-theme='dark'] .btn--logout {
+  color: var(--text);
+}
+
+/* The yellow / green / red operation cards stay as they are:
+   they are bright enough to work on a dark page. */
+
+/* ---------- Registration + chart modals ---------- */
+html[data-theme='dark'] .modal {
+  background: var(--surface);
+  box-shadow: 0 3rem 6rem rgba(0, 0, 0, 0.6);
+}
+
+html[data-theme='dark'] .modal__title,
+html[data-theme='dark'] .modal__label {
+  color: var(--text);
+}
+
+html[data-theme='dark'] .modal__close,
+html[data-theme='dark'] .modal__hint {
+  color: var(--muted);
+}
+
+html[data-theme='dark'] .modal__input {
+  background: var(--bg);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html[data-theme='dark'] .modal__input:focus {
+  border-color: #39b385;
+}
+
+/* ---------- Filter panel ---------- */
+html[data-theme='dark'] .filter-panel {
+  background: var(--surface);
+  color: var(--muted);
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.6);
+}
+
+html[data-theme='dark'] .filter-panel__title,
+html[data-theme='dark'] .filters__clear {
+  color: var(--text);
+}
+
+html[data-theme='dark'] .filters__btn {
+  background: var(--bg);
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+html[data-theme='dark'] .filters__btn:hover {
+  border-color: #39b385;
+}
+
+/* Must come AFTER the .filters__btn rule above so the active pill stays green */
+html[data-theme='dark'] .filters__btn--active {
+  background: #39b385;
+  border-color: #39b385;
+  color: #fff;
+}
+
+html[data-theme='dark'] .filters__input {
+  background: var(--bg);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+/* ---------- Spending chart ---------- */
+html[data-theme='dark'] .chart-modal__caption,
+html[data-theme='dark'] .chart-legend,
+html[data-theme='dark'] .chart-stats__label {
+  color: var(--muted);
+}
+
+html[data-theme='dark'] .chart__grid {
+  stroke: var(--border);
+}
+
+html[data-theme='dark'] .chart__label {
+  fill: var(--muted);
+}
+
+html[data-theme='dark'] .chart-stats {
+  border-top-color: var(--border);
+}
+
+html[data-theme='dark'] .chart-stats__value {
+  color: var(--text);
+}
